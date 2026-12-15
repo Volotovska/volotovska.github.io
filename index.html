@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hanna Volotovska | Product Manager</title>
+  <meta name="description" content="Hanna Volotovska is a results-driven Product Manager with a background in Product Ownership, Business Analysis and Project Management, building customer-centric digital products and scalable web platforms.">
+  <meta name="theme-color" content="#0b0f1a">
+  <meta property="og:title" content="Hanna Volotovska | Product Manager">
+  <meta property="og:description" content="Customer-centric digital products and scalable web platforms, from discovery and strategy to delivery, launch and continuous optimization.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --bg-2: #111728;
+      --card: rgba(255,255,255,.04);
+      --line: rgba(255,255,255,.09);
+      --text: #e8ebf4;
+      --muted: #9aa3b8;
+      --accent: #7c8cff;
+      --accent-2: #ff8fb1;
+      --accent-3: #5eead4;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(124,140,255,.22), transparent 60%),
+        radial-gradient(700px 500px at -10% 30%, rgba(255,143,177,.12), transparent 60%),
+        radial-gradient(800px 600px at 60% 110%, rgba(94,234,212,.10), transparent 60%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, 92%); margin: 0 auto; }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 12px; top: 12px; background: #fff; color: #000; padding: 8px 12px; border-radius: 8px; z-index: 99; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11,15,26,.7);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: 'Fraunces', serif; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+    .logo span.mark {
+      width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0f1a; font-weight: 600; font-size: .95rem;
+    }
+    nav ul { display: flex; gap: 26px; list-style: none; font-size: .92rem; color: var(--muted); }
+    nav ul a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 500; font-size: .95rem;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      color: #0b0f1a;
+      box-shadow: 0 8px 30px rgba(124,140,255,.35);
+    }
+    .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(124,140,255,.5); }
+    .btn.ghost { border: 1px solid var(--line); background: var(--card); }
+    .btn.ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .btn svg { width: 18px; height: 18px; }
+    @media (max-width: 760px) { nav ul { display: none; } }
+
+    /* Hero */
+    .hero { padding: 110px 0 80px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-3);
+      padding: 7px 14px; border: 1px solid rgba(94,234,212,.3); border-radius: 999px; background: rgba(94,234,212,.06);
+    }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-3); box-shadow: 0 0 10px var(--accent-3); }
+    .hero h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); margin: 26px 0 8px; }
+    .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2) 60%, #ffd08a);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero .role { font-family: 'Fraunces', serif; font-size: clamp(1.3rem, 3vw, 1.9rem); color: var(--muted); font-weight: 500; }
+    .hero p.lead { max-width: 720px; margin-top: 28px; font-size: 1.12rem; color: #c3c9da; }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-top: 70px;
+    }
+    .stat { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .stat b { font-family: 'Fraunces', serif; font-size: 2.3rem; display: block; line-height: 1; }
+    .stat span { color: var(--muted); font-size: .9rem; }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .kicker { color: var(--accent); font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+    h2 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 16px; }
+    .sub { color: var(--muted); max-width: 640px; margin-bottom: 44px; }
+
+    /* Expertise cards */
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      padding: 28px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card);
+      transition: transform .25s, border-color .25s, background .25s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(124,140,255,.5); background: rgba(124,140,255,.06); }
+    .card .ico {
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(124,140,255,.25), rgba(255,143,177,.2)); font-size: 1.3rem;
+    }
+    .card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: .96rem; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 34px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px;
+      background: linear-gradient(var(--accent), var(--accent-2), transparent);
+    }
+    .job { position: relative; margin-bottom: 34px; padding: 26px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .job::before {
+      content: ""; position: absolute; left: -34px; top: 32px; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 14px rgba(124,140,255,.6);
+    }
+    .job.now::before { border-color: var(--accent-3); box-shadow: 0 0 16px var(--accent-3); }
+    .job .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; align-items: baseline; }
+    .job h3 { font-size: 1.35rem; }
+    .job .co { color: var(--accent-3); font-size: .95rem; margin-top: 2px; }
+    .job .when { color: var(--muted); font-size: .88rem; }
+    .job .tag {
+      display: inline-block; margin-left: 8px; font-size: .7rem; padding: 3px 10px; border-radius: 999px;
+      background: rgba(94,234,212,.14); color: var(--accent-3); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle;
+      font-family: 'Inter', sans-serif;
+    }
+    .job ul { margin: 14px 0 0 18px; color: #bcc3d6; font-size: .96rem; }
+    .job li { margin-bottom: 5px; }
+    .sub-role { margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--line); }
+    .sub-role h4 { font-size: 1.02rem; font-weight: 600; }
+    .sub-role .when { display: block; margin-bottom: 4px; }
+
+    /* Skills */
+    .legend { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: .88rem; margin-bottom: 28px; }
+    .legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-3); box-shadow: 0 0 10px var(--accent-3); }
+    .dot.base { background: #5a6380; box-shadow: none; }
+    .skillgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .skillbox { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .skillbox h3 { font-size: 1.15rem; margin-bottom: 16px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: .86rem; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); color: #c7cde0;
+      background: rgba(255,255,255,.03); transition: border-color .2s, color .2s;
+    }
+    .chip:hover { border-color: var(--accent); color: #fff; }
+    .chip.hot {
+      border-color: rgba(94,234,212,.45); color: #d9fffa; background: rgba(94,234,212,.08);
+    }
+    .chip.hot::before { content: "\2605 "; color: var(--accent-3); font-size: .78rem; }
+
+    /* Approach */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; counter-reset: s; }
+    .step { padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); position: relative; }
+    .step::before {
+      counter-increment: s; content: "0" counter(s);
+      font-family: 'Fraunces', serif; font-size: 2.2rem; display: block; margin-bottom: 10px;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .step h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: .92rem; }
+
+    /* Contact */
+    .contact {
+      text-align: center; padding: 70px 30px; border-radius: 28px; border: 1px solid var(--line);
+      background:
+        radial-gradient(600px 300px at 50% 0%, rgba(124,140,255,.25), transparent 70%),
+        var(--bg-2);
+    }
+    .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 30px; }
+    footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 40px 0 50px; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .card, .btn { transition: none; }
+    }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent-3); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav>
+    <div class="wrap">
+      <a href="#top" class="logo"><span class="mark">HV</span> Hanna Volotovska</a>
+      <ul>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#approach">Approach</a></li>
+      </ul>
+      <a class="btn ghost" href="https://www.linkedin.com/in/hanna-volotovska-93675356/" target="_blank" rel="noopener">Connect</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="hero wrap" id="top">
+      <h1>Hanna <span class="grad">Volotovska</span></h1>
+      <div class="role">Product Manager</div>
+      <p class="lead">
+        Results-driven Product Manager with a strong background in Product Ownership, Business Analysis, and Project Management, specializing in building customer-centric digital products and scalable web platforms. Experienced in defining product vision, developing roadmaps, and leading cross-functional teams through the entire product lifecycle &mdash; from discovery and strategy to delivery, launch, and continuous optimization.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/hanna-volotovska-93675356/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          View my LinkedIn
+        </a>
+        <a class="btn ghost" href="#experience">See my experience</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat reveal"><b>9+</b><span>years across product, delivery &amp; analysis</span></div>
+        <div class="stat reveal"><b>E2E</b><span>ownership from discovery to optimization</span></div>
+        <div class="stat reveal"><b>Web</b><span>scalable platforms and digital experiences</span></div>
+      </div>
+    </header>
+
+    <section id="expertise">
+      <div class="wrap">
+        <div class="kicker">What I do</div>
+        <h2>Strategy that ships. Products that last.</h2>
+        <p class="sub">I connect customer needs, business goals and engineering reality, and turn them into products people actually use.</p>
+        <div class="grid3">
+          <article class="card reveal"><div class="ico">&#129517;</div><h3>Vision &amp; Strategy</h3><p>Defining a clear product vision and translating it into a prioritized, outcome-focused roadmap that stakeholders can rally behind.</p></article>
+          <article class="card reveal"><div class="ico">&#128269;</div><h3>Discovery &amp; Analysis</h3><p>Business analysis, requirements, user stories and market insight that make sure the right problem is solved before a line of code is written.</p></article>
+          <article class="card reveal"><div class="ico">&#128640;</div><h3>Delivery &amp; Launch</h3><p>Cross-functional leadership across Product, Engineering and Design, with release coordination and proactive risk removal.</p></article>
+          <article class="card reveal"><div class="ico">&#128200;</div><h3>Data &amp; Optimization</h3><p>Using analytics and user insight to measure adoption, engagement and business impact, then iterating continuously.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="kicker">Career path</div>
+        <h2>Experience</h2>
+        <p class="sub">A steady progression from project delivery and business analysis into product ownership and product management.</p>
+
+        <div class="timeline">
+          <article class="job now reveal">
+            <div class="head">
+              <div>
+                <h3>Product Manager <span class="tag">Present</span></h3>
+                <div class="co">SPD Technology &middot; PitchBook website</div>
+              </div>
+              <div class="when">Feb 2026 &ndash; Present &middot; Remote</div>
+            </div>
+            <ul>
+              <li>Define and execute the product strategy and roadmap for the PitchBook website in partnership with Product, Engineering and Design teams.</li>
+              <li>Lead product initiatives end-to-end, from discovery and requirements through development, launch and post-release analysis.</li>
+              <li>Create and maintain product documentation: PRDs, user stories, acceptance criteria, process flows and functional specifications.</li>
+              <li>Analyze product performance using analytics and user insights to improve feature adoption, engagement and business impact.</li>
+              <li>Coordinate releases, remove blockers early and keep stakeholders aligned with full transparency across the product lifecycle.</li>
+            </ul>
+
+            <div class="sub-role">
+              <h4>Senior Product Owner</h4>
+              <span class="when">Dec 2023 &ndash; Apr 2026</span>
+              <ul>
+                <li>Owned the product vision, roadmap and backlog for the PitchBook website.</li>
+                <li>Defined and prioritized the roadmap, balancing customer value, technical debt and strategic goals.</li>
+              </ul>
+            </div>
+            <div class="sub-role">
+              <h4>Product Owner</h4>
+              <span class="when">Jul 2022 &ndash; Dec 2023</span>
+              <ul>
+                <li>Contributed to product vision, roadmap planning and feature prioritization.</li>
+                <li>Managed and prioritized the product backlog, keeping it refined and aligned with business goals (Scrum).</li>
+              </ul>
+            </div>
+            <div class="sub-role">
+              <h4>IT Project Manager</h4>
+              <span class="when">Mar 2021 &ndash; Jul 2022</span>
+              <ul>
+                <li>Managed multiple projects and coordinated delivery across several teams, with a focus on scope, timelines and deliverables.</li>
+                <li>Prepared status reports, executive updates and performance metrics to support decision-making.</li>
+                <li>Drove continuous process improvement and supported Agile and traditional delivery practices.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job reveal">
+            <div class="head">
+              <div>
+                <h3>Project Manager / Business Analyst</h3>
+                <div class="co">MobiChord</div>
+              </div>
+              <div class="when">Feb 2020 &ndash; Mar 2021</div>
+            </div>
+            <ul>
+              <li>Managed multiple software projects simultaneously within scope, schedule, budget and quality objectives.</li>
+              <li>Led a cross-functional team of 4&ndash;5 engineers, planning backlogs, risks and dependencies in Jira and Teamwork.</li>
+              <li>Facilitated requirements gathering and translated business needs into specifications, user stories and process flows.</li>
+              <li>Supported validation, system testing and UAT to verify product quality against business requirements.</li>
+            </ul>
+          </article>
+
+          <article class="job reveal">
+            <div class="head">
+              <div>
+                <h3>Product Manager</h3>
+                <div class="co">Finanalys</div>
+              </div>
+              <div class="when">Apr 2018 &ndash; Feb 2020</div>
+            </div>
+            <ul>
+              <li>Defined product strategy and roadmap with the client, and took new features from idea to implementation.</li>
+              <li>Ran requirements identification, analysis and specification, and decomposed scope into a work breakdown structure.</li>
+              <li>Built product prototypes and carried out market and competitor analysis to anticipate customer needs.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        </div>
+
+        <div class="skillgrid">
+          <div class="skillbox reveal">
+            <h3>Product Strategy &amp; Vision</h3>
+            <div class="chips">
+              <span class="chip">Product Management</span><span class="chip">Product Strategy</span><span class="chip">Product Vision</span><span class="chip">Product Roadmaps</span>
+              <span class="chip hot">Business Acumen</span><span class="chip hot">OKRs &amp; North Star Metrics</span><span class="chip hot">Prioritization (RICE, MoSCoW)</span><span class="chip hot">Go-to-Market &amp; Launch</span><span class="chip">Competitive &amp; Market Analysis</span><span class="chip hot">Business Cases &amp; ROI</span>
+            </div>
+          </div>
+          <div class="skillbox reveal">
+            <h3>Discovery &amp; Customer Insight</h3>
+            <div class="chips">
+              <span class="chip">Business Analysis</span><span class="chip">Requirements &amp; PRDs</span><span class="chip">User Stories</span><span class="chip">Prototyping</span>
+              <span class="chip hot">Customer Discovery</span><span class="chip hot">User Research &amp; Interviews</span><span class="chip">Journey &amp; Process Mapping</span>
+            </div>
+          </div>
+          <div class="skillbox reveal">
+            <h3>Data &amp; Experimentation</h3>
+            <div class="chips">
+              <span class="chip hot">Product Analytics</span><span class="chip hot">Data Literacy &amp; SQL</span><span class="chip hot">A/B Testing &amp; Experimentation</span><span class="chip hot">KPI &amp; Outcome Measurement</span><span class="chip hot">Data-Informed Decision Making</span><span class="chip">Performance Reporting</span>
+            </div>
+          </div>
+          <div class="skillbox reveal">
+            <h3>AI &amp; Technical Fluency</h3>
+            <div class="chips">
+              <span class="chip hot">AI Product Thinking</span><span class="chip hot">Generative AI &amp; Prompt Engineering</span><span class="chip hot">AI-Assisted Product Workflows</span><span class="chip hot">AI Ethics &amp; Responsible Use</span><span class="chip hot">System-Level Thinking</span><span class="chip hot">APIs &amp; Integrations</span><span class="chip">Scalable Web Platforms</span>
+            </div>
+          </div>
+          <div class="skillbox reveal">
+            <h3>Delivery &amp; Execution</h3>
+            <div class="chips">
+              <span class="chip">Agile &amp; Scrum</span><span class="chip">Backlog Management</span><span class="chip">Release Coordination</span><span class="chip">Project Management</span><span class="chip">Risk &amp; Dependency Management</span><span class="chip">Jira &middot; Teamwork</span><span class="chip">Work Breakdown Structure</span>
+            </div>
+          </div>
+          <div class="skillbox reveal">
+            <h3>Leadership &amp; Influence</h3>
+            <div class="chips">
+              <span class="chip hot">Cross-Functional Leadership</span><span class="chip hot">Stakeholder Management</span><span class="chip hot">Executive Communication</span><span class="chip hot">Influence Without Authority</span><span class="chip hot">Strategic Decision-Making</span><span class="chip">Mentoring &amp; Team Enablement</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="kicker">How I work</div>
+        <h2>From idea to impact</h2>
+        <p class="sub">A repeatable lifecycle that keeps customers, business goals and delivery in sync.</p>
+        <div class="steps">
+          <div class="step reveal"><h3>Discover</h3><p>Understand the real problem through customer insight, data and market context.</p></div>
+          <div class="step reveal"><h3>Define</h3><p>Set vision, success metrics and a prioritized roadmap with clear requirements.</p></div>
+          <div class="step reveal"><h3>Deliver</h3><p>Partner with Engineering and Design, manage trade-offs and clear blockers fast.</p></div>
+          <div class="step reveal"><h3>Launch</h3><p>Coordinate releases and communicate with stakeholders for confident go-lives.</p></div>
+          <div class="step reveal"><h3>Optimize</h3><p>Measure adoption and impact, learn, and iterate continuously.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact reveal">
+          <div class="kicker">Let&rsquo;s talk</div>
+          <h2>Building something <span class="grad">customer-centric</span>?</h2>
+          <p>I&rsquo;d love to hear about your product challenges. Reach out on LinkedIn and let&rsquo;s start a conversation.</p>
+          <a class="btn primary" href="https://www.linkedin.com/in/hanna-volotovska-93675356/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            Hanna Volotovska on LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; <span id="yr">2026</span> Hanna Volotovska &middot; Product Manager</footer>
+
+  <script>
+    (function () {
+      document.getElementById('yr').textContent = new Date().getFullYear();
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (e) { io.observe(e); });
+    })();
+  </script>
+</body>
+</html>
